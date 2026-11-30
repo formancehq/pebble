@@ -163,7 +163,7 @@ func runTests(t *testing.T, path string) {
 				output = strings.TrimSuffix(output, "\n")
 				buf.Reset()
 				for _, l := range strings.Split(output, "\n") {
-					for _, flakyPrefix := range []string{"Table stats:", "Cgo memory usage:"} {
+					for _, flakyPrefix := range []string{"Table stats:", "Cgo memory usage:", "LSM viewer:"} {
 						if strings.HasPrefix(l, flakyPrefix) {
 							l = flakyPrefix + " <redacted>"
 							break
