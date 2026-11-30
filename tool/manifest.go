@@ -157,7 +157,7 @@ func (m *manifestT) runDump(cmd *cobra.Command, args []string) error {
 				if ve.ComparerName != "" {
 					comparer = m.comparers[ve.ComparerName]
 					if comparer == nil {
-						return fmt.Errorf("comparer %q unknown", ve.ComparerName)
+						return errors.Errorf("comparer %q unknown", ve.ComparerName)
 					}
 					m.fmtKey.setForComparer(ve.ComparerName, m.comparers)
 				}
@@ -584,7 +584,7 @@ func (m *manifestT) runCheck(cmd *cobra.Command, args []string) error {
 		if checkErr != nil {
 			return checkErr
 		}
-		return fmt.Errorf("manifest check failed")
+		return errors.Errorf("manifest check failed")
 	}
 	fmt.Fprintf(stdout, "OK\n")
 	return nil
