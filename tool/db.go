@@ -880,7 +880,9 @@ func (d *dbT) runSet(cmd *cobra.Command, args []string) (retErr error) {
 	return db.Set(k, v, nil)
 }
 
-func (d *dbT) promptForConfirmation(prompt string, stdin io.Reader, stdout, stderr io.Writer) (bool, error) {
+func (d *dbT) promptForConfirmation(
+	prompt string, stdin io.Reader, stdout, stderr io.Writer,
+) (bool, error) {
 	if d.bypassPrompt {
 		return true, nil
 	}
