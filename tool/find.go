@@ -265,7 +265,6 @@ func (f *findT) readManifests(stdout io.Writer) error {
 				var ve manifest.VersionEdit
 				if err := ve.Decode(r); err != nil {
 					return errors.Wrapf(err, "%s", fl.path)
-					break
 				}
 				i := len(f.edits)
 				f.edits = append(f.edits, ve)
